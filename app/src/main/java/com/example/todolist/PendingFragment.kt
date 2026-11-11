@@ -1,11 +1,9 @@
 package com.example.todolist
 
-import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -13,9 +11,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.core.app.ActivityCompat
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -23,10 +18,10 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import java.text.SimpleDateFormat
 import java.util.*
+import androidx.core.content.edit
 
 class PendingFragment : Fragment() {
     private val channelId = "task_notifications"  // Notification Channel ID
-    private val notificationId = 1234
 
     private lateinit var taskAdapter: TaskAdapter
     private val taskList = mutableListOf<Task>()
@@ -37,7 +32,7 @@ class PendingFragment : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         val view = inflater.inflate(R.layout.fragment_pending, container, false)
         recyclerView = view.findViewById(R.id.reyclcerOfTasks)
@@ -123,7 +118,7 @@ class PendingFragment : Fragment() {
     }
 
     private fun saveTasks() {
-        sharedPreferences.edit().putString("task_list", gson.toJson(taskList)).apply()
+        sharedPreferences.edit { putString("task_list", gson.toJson(taskList)) }
     }
 
     private fun loadTasks() {
@@ -140,7 +135,7 @@ class PendingFragment : Fragment() {
         return try {
             val deadlineDate = sdf.parse(task.deadline)
             deadlineDate != null && deadlineDate.before(Date())  // ✅ Check if past date
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             false
         }
     }
@@ -161,7 +156,7 @@ class PendingFragment : Fragment() {
                         scheduleNotification(task.title, notifyTime)
                     }
                 }
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 Log.e("PendingFragment", "Error parsing date: ${task.deadline}")
             }
         }

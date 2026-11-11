@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.todolist.databinding.ActivityMainBinding
-import com.airbnb.lottie.LottieAnimationView
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 
